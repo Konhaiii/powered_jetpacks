@@ -1,13 +1,13 @@
-package konhaiii.powered_jetpacks;
+package konhaiii.powered_jetpacks.client;
 
 import konhaiii.powered_jetpacks.energy.EnergySystem;
 import konhaiii.powered_jetpacks.item.special.JetpackItem;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.item.TooltipContext;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -16,7 +16,7 @@ import java.util.List;
 
 public class StackToolTipHandler implements ItemTooltipCallback {
 	@Override
-	public void getTooltip(ItemStack itemStack, TooltipContext tooltipContext, List<Text> tooltipLines) {
+	public void getTooltip(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipType tooltipType, List<Text> tooltipLines) {
 		Item item = itemStack.getItem();
 		if (item instanceof JetpackItem jetpackItem) {
 

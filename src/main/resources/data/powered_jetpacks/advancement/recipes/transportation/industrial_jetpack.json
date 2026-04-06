@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:redstone"
-            ]
+            "items": "minecraft:redstone"
           }
         ]
       },
@@ -15,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "powered_jetpacks:advanced_jetpack"
+        "recipe": "powered_jetpacks:industrial_jetpack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "powered_jetpacks:advanced_jetpack"
+      "powered_jetpacks:industrial_jetpack"
     ]
   },
   "sends_telemetry_event": false

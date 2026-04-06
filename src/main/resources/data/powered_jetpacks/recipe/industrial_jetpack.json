@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "I": {
-      "item": "minecraft:gold_ingot"
+      "item": "minecraft:diamond"
     },
     "L": {
       "item": "minecraft:leather"
@@ -12,7 +12,7 @@
       "item": "minecraft:redstone"
     },
     "B": {
-      "item": "minecraft:gold_block"
+      "item": "minecraft:diamond_block"
     }
   },
   "pattern": [
@@ -21,7 +21,8 @@
     "I I"
   ],
   "result": {
-    "item": "powered_jetpacks:advanced_jetpack"
+    "id": "powered_jetpacks:industrial_jetpack",
+    "count": 1
   },
   "show_notification": true
 }

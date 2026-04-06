@@ -10,7 +10,7 @@ public class ModSounds {
 	public static final SoundEvent JETPACK_SOUND = registerSoundEvent();
 
 	private static SoundEvent registerSoundEvent() {
-		Identifier id = new Identifier(PoweredJetpacks.MOD_ID, "jetpack_use");
+		Identifier id = Identifier.of(PoweredJetpacks.MOD_ID, "jetpack_use");
 		return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(id));
 	}
 

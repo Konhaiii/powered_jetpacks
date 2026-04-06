@@ -1,15 +1,13 @@
-package konhaiii.powered_jetpacks.mixin.client;
+package konhaiii.powered_jetpacks.client.mixin;
 
 import konhaiii.powered_jetpacks.PoweredJetpacks;
 import konhaiii.powered_jetpacks.item.special.JetpackItem;
 import konhaiii.powered_jetpacks.packet.JetpackPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -51,7 +49,6 @@ public abstract class ClientPlayerEntityMixin {
 			}
 
 			if (jetpackStack != null) {
-				PacketByteBuf buf = PacketByteBufs.create();
 				JetpackItem jetpack = (JetpackItem) jetpackStack.getItem();
 				Vec3d velocity = player.getVelocity();
 				float horizontalBoost = jetpack.getFlightSpeed();
@@ -64,12 +61,11 @@ public abstract class ClientPlayerEntityMixin {
 
 				soundCounter++;
 				if (soundCounter >= 8) {
-					JetpackPacket.encode(new JetpackPacket(true), buf);
+					ClientPlayNetworking.send(new JetpackPacket(true));
 					soundCounter = 0;
 				} else {
-					JetpackPacket.encode(new JetpackPacket(false), buf);
+					ClientPlayNetworking.send(new JetpackPacket(false));
 				}
-				ClientPlayNetworking.send(JetpackPacket.getPacketId(), buf);
 			} else if (soundCounter != 8) {
 				soundCounter = 8;
 			}

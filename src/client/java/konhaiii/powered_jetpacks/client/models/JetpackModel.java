@@ -1,4 +1,4 @@
-package konhaiii.powered_jetpacks.models;
+package konhaiii.powered_jetpacks.client.models;
 
 import konhaiii.powered_jetpacks.PoweredJetpacks;
 import net.minecraft.client.model.ModelPart;
@@ -8,7 +8,10 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.Direction;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
 
 public class JetpackModel<T extends LivingEntity> extends EntityModel<T> {
 	private final ModelPart middle;
@@ -153,18 +156,19 @@ public class JetpackModel<T extends LivingEntity> extends EntityModel<T> {
 		return new ModelPart(cuboids, Map.of());
 	}
 
+	@Override
+	public void render(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, int color) {
+		middle.render(matrices, vertices, light, overlay, color);
+		bottomLeft.render(matrices, vertices, light, overlay, color);
+		bottomRight.render(matrices, vertices, light, overlay, color);
+		mainLeft.render(matrices, vertices, light, overlay, color);
+		mainRight.render(matrices, vertices, light, overlay, color);
+	}
+
 	public record UV(int u, int v) {
 	}
 
 	@Override
 	public void setAngles(T entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {}
 
-	@Override
-	public void render(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, float red, float green, float blue, float alpha) {
-		middle.render(matrices, vertices, light, overlay, red, green, blue, alpha);
-		bottomLeft.render(matrices, vertices, light, overlay, red, green, blue, alpha);
-		bottomRight.render(matrices, vertices, light, overlay, red, green, blue, alpha);
-		mainLeft.render(matrices, vertices, light, overlay, red, green, blue, alpha);
-		mainRight.render(matrices, vertices, light, overlay, red, green, blue, alpha);
-	}
 }

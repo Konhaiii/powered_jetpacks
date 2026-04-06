@@ -15,7 +15,7 @@ import net.minecraft.util.Identifier;
 
 public class ModItems {
 	public static Item register(Item item, String id) {
-		Identifier itemID = new Identifier(PoweredJetpacks.MOD_ID, id);
+		Identifier itemID = Identifier.of(PoweredJetpacks.MOD_ID, id);
 
 		return Registry.register(Registries.ITEM, itemID, item);
 	}
@@ -44,7 +44,7 @@ public class ModItems {
 		});
 	}
 
-	public static final RegistryKey<ItemGroup> ITEM_GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(), new Identifier(PoweredJetpacks.MOD_ID, "item_group"));
+	public static final RegistryKey<ItemGroup> ITEM_GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(PoweredJetpacks.MOD_ID, "item_group"));
 	public static final ItemGroup ITEM_GROUP = FabricItemGroup.builder()
 			.icon(() -> new ItemStack(BASIC_JETPACK))
 			.displayName(Text.translatable("itemGroup.powered_jetpacks"))

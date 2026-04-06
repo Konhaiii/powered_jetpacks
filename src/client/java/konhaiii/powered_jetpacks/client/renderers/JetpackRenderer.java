@@ -1,9 +1,9 @@
-package konhaiii.powered_jetpacks.renderers;
+package konhaiii.powered_jetpacks.client.renderers;
 
 import konhaiii.powered_jetpacks.PoweredJetpacks;
+import konhaiii.powered_jetpacks.client.models.JetpackModel;
 import konhaiii.powered_jetpacks.item.ModItems;
 import konhaiii.powered_jetpacks.item.special.JetpackItem;
-import konhaiii.powered_jetpacks.models.JetpackModel;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
@@ -23,9 +23,9 @@ import java.lang.reflect.Method;
 
 public class JetpackRenderer<T extends LivingEntity, M extends EntityModel<T>> extends FeatureRenderer<T, M> {
 	private final JetpackModel<T> jetpackModel;
-	private static final Identifier BASIC_JETPACK_TEXTURE = new Identifier(PoweredJetpacks.MOD_ID, "textures/jetpack/basic_jetpack.png");
-	private static final Identifier ADVANCED_JETPACK_TEXTURE = new Identifier(PoweredJetpacks.MOD_ID, "textures/jetpack/advanced_jetpack.png");
-	private static final Identifier INDUSTRIAL_JETPACK_TEXTURE = new Identifier(PoweredJetpacks.MOD_ID, "textures/jetpack/industrial_jetpack.png");
+	private static final Identifier BASIC_JETPACK_TEXTURE = Identifier.of(PoweredJetpacks.MOD_ID, "textures/jetpack/basic_jetpack.png");
+	private static final Identifier ADVANCED_JETPACK_TEXTURE = Identifier.of(PoweredJetpacks.MOD_ID, "textures/jetpack/advanced_jetpack.png");
+	private static final Identifier INDUSTRIAL_JETPACK_TEXTURE = Identifier.of(PoweredJetpacks.MOD_ID, "textures/jetpack/industrial_jetpack.png");
 
 	public JetpackRenderer(FeatureRendererContext<T, M> context) {
 		super(context);
@@ -63,7 +63,7 @@ public class JetpackRenderer<T extends LivingEntity, M extends EntityModel<T>> e
 				vertexConsumer = vertexConsumerProvider.getBuffer(RenderLayer.getEntityCutout(INDUSTRIAL_JETPACK_TEXTURE));
 			}
 
-			this.jetpackModel.render(matrixStack, vertexConsumer, light, OverlayTexture.DEFAULT_UV, 1.0F, 1.0F, 1.0F, 1.0F);
+			this.jetpackModel.render(matrixStack, vertexConsumer, light, OverlayTexture.DEFAULT_UV);
 
 			matrixStack.pop();
 		}

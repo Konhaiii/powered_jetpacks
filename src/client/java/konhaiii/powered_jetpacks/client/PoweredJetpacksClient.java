@@ -1,7 +1,7 @@
-package konhaiii.powered_jetpacks;
+package konhaiii.powered_jetpacks.client;
 
-import konhaiii.powered_jetpacks.hud.JetpackHUD;
-import konhaiii.powered_jetpacks.renderers.JetpackRenderer;
+import konhaiii.powered_jetpacks.client.hud.JetpackHUD;
+import konhaiii.powered_jetpacks.client.renderers.JetpackRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;

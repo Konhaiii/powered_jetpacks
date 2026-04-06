@@ -6,8 +6,10 @@ import konhaiii.powered_jetpacks.packet.JetpackPacket;
 import konhaiii.powered_jetpacks.sounds.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.server.network.ServerPlayerEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,9 +31,10 @@ public class PoweredJetpacks implements ModInitializer {
 		config = ModConfig.loadConfig();
 		ModItems.initialize();
 		ModSounds.initialize();
-		ServerPlayNetworking.registerGlobalReceiver(JetpackPacket.getPacketId(), (server, player, handler, buf, responseSender) -> {
-			JetpackPacket packet = JetpackPacket.decode(buf);
-			server.execute(() -> JetpackPacket.handle(player, packet));
+		PayloadTypeRegistry.playC2S().register(JetpackPacket.PACKET_ID, JetpackPacket.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(JetpackPacket.PACKET_ID, (payload, context) -> {
+			ServerPlayerEntity player = context.player();
+			player.server.execute(() -> JetpackPacket.handle(player, payload));
 		});
 		LOGGER.info("Initialization completed.");
 	}

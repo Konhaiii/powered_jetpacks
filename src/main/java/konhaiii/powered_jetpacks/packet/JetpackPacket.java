@@ -6,7 +6,9 @@ import konhaiii.powered_jetpacks.sounds.ModSounds;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.PacketByteBuf;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -19,16 +21,8 @@ import net.minecraft.world.World;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-public record JetpackPacket(boolean shouldPlaySound) {
-	private static final Identifier PACKET_ID = new Identifier(PoweredJetpacks.MOD_ID, "jetpack_packet");
-
-	public static void encode(JetpackPacket packet, PacketByteBuf buf) {
-		buf.writeBoolean(packet.shouldPlaySound);
-	}
-
-	public static JetpackPacket decode(PacketByteBuf buf) {
-		return new JetpackPacket(buf.readBoolean());
-	}
+public record JetpackPacket(boolean shouldPlaySound) implements CustomPayload {
+	public static final Id<JetpackPacket> PACKET_ID = new Id<>(Identifier.of("powered_jetpacks", "jetpack"));
 
 	public static void handle(ServerPlayerEntity player, JetpackPacket packet) {
 		ItemStack chestStack = player.getEquippedStack(EquipmentSlot.CHEST);
@@ -94,7 +88,19 @@ public record JetpackPacket(boolean shouldPlaySound) {
 		return false;
 	}
 
-	public static Identifier getPacketId() {
+	@Override
+	public Id<? extends CustomPayload> getId() {
 		return PACKET_ID;
+	}
+
+	public static final PacketCodec<RegistryByteBuf, JetpackPacket> CODEC =
+			PacketCodec.of(JetpackPacket::write, JetpackPacket::new);
+
+	public JetpackPacket(RegistryByteBuf buf) {
+		this(buf.readBoolean());
+	}
+
+	public void write(RegistryByteBuf buf) {
+		buf.writeBoolean(shouldPlaySound);
 	}
 }
